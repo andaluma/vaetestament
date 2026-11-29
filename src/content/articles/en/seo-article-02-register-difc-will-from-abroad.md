@@ -32,7 +32,7 @@ faq:
   - q: In what language is the will drafted?
     a: The DIFC will is in English. Guidance from VAEtestament is available in English and Dutch.
   - q: Can I amend my DIFC will later?
-    a: "Yes. You can amend or revoke your will as long as you have legal capacity. Amendments follow a shorter version of the registration process."
+    a: "Yes. You can amend or revoke your will as long as you have legal capacity. Amending goes through the DIFC portal for AED 550 per will. You sign the amended will in a new online appointment."
 ---
 
 A DIFC will is registered entirely remotely, from wherever you live. The process consists of two phases: preparation (a few days to 2 weeks) and DIFC execution. In total it usually takes 2 to 8 weeks. This article walks you through the complete process: which documents you need, what you handle yourself, what is guided and where most owners get stuck.
