@@ -67,6 +67,8 @@ With mirror wills, both spouses register their own will, often with the same exe
 
 An executor may be a beneficiary. **Witnesses** follow different rules: they may not be a beneficiary, nor the partner of a beneficiary. So your spouse can be your executor, but not your witness.
 
+The other way round does work: **if your executor inherits nothing** (for example a close friend or a brother who is not a beneficiary), that person may also be one of your two witnesses. You then still need one other witness.
+
 ## Read more
 
 - [How to register a DIFC will from abroad](/articles/register-difc-will-from-abroad/)

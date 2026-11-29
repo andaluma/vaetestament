@@ -67,6 +67,8 @@ Bij een mirror will registreren beide echtgenoten een eigen testament, vaak met 
 
 Een executeur mag begunstigde zijn. Voor **getuigen** gelden andere regels: zij mogen géén begunstigde zijn, en ook niet de partner van een begunstigde. Uw partner kan dus executeur zijn, maar geen getuige.
 
+Andersom kan wel: **erft uw executeur zelf niets** (bijvoorbeeld een goede vriend of een broer die niet in het testament staat als begunstigde), dan mag die persoon ook een van uw twee getuigen zijn. U heeft dan nog één andere getuige nodig.
+
 ## Meer weten?
 
 - [Zo registreert u een DIFC-testament vanuit Nederland](/artikelen/difc-will-registreren-vanuit-nederland/)
