@@ -91,6 +91,32 @@ export default {
       return Response.redirect(canonical + url.pathname + url.search, 301);
     }
 
+    // Video files: support HTTP Range requests (Safari/iOS will not play
+    // an MP4 without 206 Partial Content).
+    if (url.pathname.startsWith('/video/') && url.pathname.endsWith('.mp4')) {
+      const full = await env.ASSETS.fetch(new Request(url.origin + url.pathname, { method: 'GET' }));
+      if (!full.ok) return full;
+      const buf = await full.arrayBuffer();
+      const size = buf.byteLength;
+      const base = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400' };
+      const range = request.headers.get('Range');
+      const m = range && range.match(/^bytes=(\d*)-(\d*)$/);
+      if (m && (m[1] !== '' || m[2] !== '')) {
+        let start = m[1] === '' ? size - Number(m[2]) : Number(m[1]);
+        let end = m[1] !== '' && m[2] !== '' ? Number(m[2]) : size - 1;
+        if (m[1] === '') end = size - 1;
+        if (start < 0) start = 0;
+        if (end >= size) end = size - 1;
+        if (start > end || start >= size) {
+          return new Response(null, { status: 416, headers: { ...base, 'Content-Range': 'bytes */' + size } });
+        }
+        return new Response(request.method === 'HEAD' ? null : buf.slice(start, end + 1), {
+          status: 206, headers: { ...base, 'Content-Range': 'bytes ' + start + '-' + end + '/' + size, 'Content-Length': String(end - start + 1) }
+        });
+      }
+      return new Response(request.method === 'HEAD' ? null : buf, { status: 200, headers: { ...base, 'Content-Length': String(size) } });
+    }
+
     // Privacy-friendly beacon (see src/components/Beacon.astro): log and return 204.
     if (url.pathname === '/t') {
       const p = url.searchParams;
