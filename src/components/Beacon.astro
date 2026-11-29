@@ -31,6 +31,14 @@
       if (a.closest('.mid-cta')) k = k && 'mid-' + k;
       if (k) send('click', k);
     }, true);
+    // Video: count starts and finishes (homepage intro video).
+    document.addEventListener('play', function (ev) {
+      var v = ev.target; if (!v || v.tagName !== 'VIDEO' || v.dataset.counted) return;
+      v.dataset.counted = '1'; send('video', 'play');
+    }, true);
+    document.addEventListener('ended', function (ev) {
+      if (ev.target && ev.target.tagName === 'VIDEO') send('video', 'ended');
+    }, true);
     var done = false;
     window.addEventListener('scroll', function () {
       if (done) return;
