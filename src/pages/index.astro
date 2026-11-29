@@ -213,9 +213,35 @@ const jsonLd = [
         <p class="hero-login fade-up delay-4">Al klant? <a href="https://app.vaetestament.nl">Log hier in op uw persoonlijke omgeving &rarr;</a></p>
       </div>
       <figure class="hero-video fade-up delay-3">
-        <video controls playsinline preload="none" poster="/video/andre-poster.jpg" width="720" height="900" aria-label="Video: André van Wijngaarden stelt zich voor (40 seconden, met ondertiteling)">
-          <source src="/video/andre-intro.mp4" type="video/mp4">
-        </video>
+        <div class="hero-video-frame">
+          <video id="hero-video" muted playsinline preload="none" poster="/video/andre-poster.jpg" width="720" height="900" aria-label="Video: André van Wijngaarden stelt zich voor (40 seconden, met ondertiteling)">
+            <source src="/video/andre-intro.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="hero-video-sound" id="hero-video-sound" aria-label="Video afspelen met geluid">&#128266; Tik voor geluid</button>
+        </div>
+        <script is:inline>
+          (function () {
+            var v = document.getElementById('hero-video'), btn = document.getElementById('hero-video-sound');
+            if (!v || !btn) return;
+            var calm = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
+            var withSound = false;
+            btn.addEventListener('click', function () {
+              withSound = true;
+              v.muted = false; v.currentTime = 0; v.controls = true;
+              v.play().catch(function () {});
+              btn.style.display = 'none';
+            });
+            v.addEventListener('ended', function () { if (!withSound) { v.currentTime = 0; v.controls = true; } });
+            if (calm || !('IntersectionObserver' in window)) { v.controls = true; btn.textContent = '\u25B6 Bekijk met geluid'; return; }
+            new IntersectionObserver(function (entries) {
+              entries.forEach(function (e) {
+                if (withSound) return;
+                if (e.isIntersecting && e.intersectionRatio >= 0.5) { v.play().catch(function () { v.controls = true; }); }
+                else if (!v.paused) { v.pause(); }
+              });
+            }, { threshold: [0, 0.5] }).observe(v);
+          })();
+        </script>
         <figcaption>André stelt zich voor &middot; 40 sec. &middot; met ondertiteling</figcaption>
       </figure>
     </div>
@@ -1068,6 +1094,9 @@ const jsonLd = [
   .hero-login a { color: var(--gold); text-decoration: underline; }
   .hero .container { position: relative; }
   .hero-video { margin: 36px 0 0; width: 100%; max-width: 340px; }
+  .hero-video-frame { position: relative; }
+  .hero-video-sound { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); padding: 9px 16px; border: none; border-radius: 999px; background: rgba(12,74,69,0.88); color: #fff; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.3); white-space: nowrap; }
+  .hero-video-sound:hover { background: #0C4A45; }
   .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 6px; border: 2px solid rgba(200,164,74,0.55); background: #0a3d39; box-shadow: 0 12px 32px rgba(0,0,0,0.25); }
   .hero-video figcaption { margin-top: 8px; font-size: 0.8rem; color: rgba(255,255,255,0.6); font-weight: 300; }
   @media (min-width: 1000px) {

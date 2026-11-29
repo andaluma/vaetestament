@@ -28,13 +28,16 @@
       else if (/buy\.stripe\.com/.test(h)) k = 'buy' + (a.getAttribute('data-value') ? '-' + a.getAttribute('data-value') : '');
       else if (/openTierCheck/.test(oc)) k = 'tiercheck';
       else if (/^mailto:/.test(h)) k = 'email';
+      else if (a.classList && a.classList.contains('hero-video-sound')) k = 'video-sound-on';
       if (a.closest('.mid-cta')) k = k && 'mid-' + k;
       if (k) send('click', k);
     }, true);
     // Video: count starts and finishes (homepage intro video).
     document.addEventListener('play', function (ev) {
-      var v = ev.target; if (!v || v.tagName !== 'VIDEO' || v.dataset.counted) return;
-      v.dataset.counted = '1'; send('video', 'play');
+      var v = ev.target; if (!v || v.tagName !== 'VIDEO') return;
+      var k = v.muted ? 'autoplay' : 'play-sound';
+      if (v.dataset['counted_' + k]) return;
+      v.dataset['counted_' + k] = '1'; send('video', k);
     }, true);
     document.addEventListener('ended', function (ev) {
       if (ev.target && ev.target.tagName === 'VIDEO') send('video', 'ended');
