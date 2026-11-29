@@ -2,6 +2,11 @@
 
 Plain-language log of changes to VAEtestament (site, app and API). Newest first.
 
+## 2026-11-29 (later)
+
+- Beneficiaries: only name, date of birth and relationship are needed; passport number, nationality and address are optional. The app now marks these as optional for every beneficiary and substitute (before: only beneficiary 1). Beneficiaries do not need to be informed and sign nothing. New FAQ + fixed fact.
+- Executor: costs of settling the estate are paid from the estate before distribution (DIFC model will 7.1); a salary/fee cannot be included in a Property Will.
+
 ## 2026-11-29
 
 **Help panel and tickets**
