@@ -2,6 +2,10 @@
 
 Plain-language log of changes to VAEtestament (site, app and API). Newest first.
 
+## 2026-11-30
+
+- Google Search Console reported 404s on vaetestament.nl. Sitemap (39 pages) and all internal links are fine; the 404s were four old article addresses. Added 301 redirects to the current articles (registreren stap-voor-stap, erfrecht, nieuwe VAE-wet 2026, wat gebeurt zonder testament).
+
 ## 2026-11-29 (later)
 
 - Beneficiaries: only name, date of birth and relationship are needed; passport number, nationality and address are optional. The app now marks these as optional for every beneficiary and substitute (before: only beneficiary 1). Beneficiaries do not need to be informed and sign nothing. New FAQ + fixed fact.
