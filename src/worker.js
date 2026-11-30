@@ -91,6 +91,21 @@ export default {
       return Response.redirect(canonical + url.pathname + url.search, 301);
     }
 
+    // Clean up malformed inbound links (e.g. an external page linking to
+    // https://vaetestament.nl/"> ). Strip trailing quote/bracket junk and 301.
+    {
+      let decoded = url.pathname;
+      try { decoded = decodeURIComponent(url.pathname); } catch (_) {}
+      const cleaned = decoded.replace(/["'<>)\]]+$/, '');
+      if (cleaned !== decoded) {
+        return Response.redirect((LOCALE_DOMAINS[locale] || LOCALE_DOMAINS.nl) + (cleaned || '/'), 301);
+      }
+    }
+    // Old English terms URL on the Dutch domain -> Dutch terms.
+    if (locale === 'nl' && (url.pathname === '/terms-and-conditions.html' || url.pathname === '/terms' || url.pathname === '/terms/')) {
+      return Response.redirect(LOCALE_DOMAINS.nl + '/algemene-voorwaarden', 301);
+    }
+
     // Video files: support HTTP Range requests (Safari/iOS will not play
     // an MP4 without 206 Partial Content).
     if (url.pathname.startsWith('/video/') && url.pathname.endsWith('.mp4')) {

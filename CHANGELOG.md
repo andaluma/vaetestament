@@ -2,6 +2,10 @@
 
 Plain-language log of changes to VAEtestament (site, app and API). Newest first.
 
+## 2026-11-30 (Search Console 404s)
+
+- The two 404s in Search Console: https://vaetestament.nl/"> (a malformed link from outside our site) and http://vaetestament.nl/terms-and-conditions.html. The site now 301-redirects any address with stray quote/bracket characters at the end to the clean address, and the old terms URL on the Dutch domain to /algemene-voorwaarden.
+
 ## 2026-11-30
 
 - Google Search Console reported 404s on vaetestament.nl. Sitemap (39 pages) and all internal links are fine; the 404s were four old article addresses. Added 301 redirects to the current articles (registreren stap-voor-stap, erfrecht, nieuwe VAE-wet 2026, wat gebeurt zonder testament).
