@@ -2,6 +2,15 @@
 
 Plain-language log of changes to VAEtestament (site, app and API). Newest first.
 
+## 2026-12-08 (learnings from the first guided session)
+
+- Phase 4 DIFC guide (NL + EN) has a new "Hier begint u / Start here" block at the top: a pre-session checklist (laptop, two windows side by side, Win+V clipboard history, test screen sharing for Tier 2), the direct route in the portal (eregistry.difccourts.ae/services → Wills → Registration of Wills for non-Muslims → Property Will), a "refresh this page after changes" note, and the three portal pitfalls: Add before Next, pick dates from the calendar (pasting does not work), dropdowns are in English (Dutch, Netherlands, State = province).
+- Each "Add before Next" warning in the guide (property, executor, beneficiary, substitute, witness) is now a prominent red banner.
+- Mirror tip in the guide: for the second testator, answer Yes to "same beneficiaries as spouse", then Edit the first beneficiary to the other partner. Properties and executors must still be entered per testator.
+- Upload tip: select the document type on the left first, then Add File. Witness tip if the portal does not accept an address.
+- App, witness step: if a witness has no address, city, country, phone or email yet, the app warns that the DIFC asks for these (you can still continue).
+- Session length set honestly: Tier 2 session is about 40 minutes for one will, 1 to 2 hours for a mirror will (longer with many substitutes). Updated on the homepage price cards (NL + EN), the package check, the app, the FAQ pricing entry, the agent API tier summary and the assistants' fixed facts. The older articles still say 40 minutes.
+
 ## 2026-11-30 (Search Console 404s)
 
 - The two 404s in Search Console: https://vaetestament.nl/"> (a malformed link from outside our site) and http://vaetestament.nl/terms-and-conditions.html. The site now 301-redirects any address with stray quote/bracket characters at the end to the clean address, and the old terms URL on the Dutch domain to /algemene-voorwaarden.
