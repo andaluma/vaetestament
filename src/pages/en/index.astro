@@ -357,6 +357,11 @@ const jsonLd = [
 
       </div>
 
+      <figure class="client-quote">
+        <blockquote>&ldquo;After buying an apartment in the Emirates, it soon becomes clear that you need a will there for your property. You are often referred to a lawyer, and that route is almost always very expensive. That is why we are so happy with André van Wijngaarden of UAE Property Wills. With clear explanations, approachable, patient and knowledgeable, he guides you through every question and obstacle. And not unimportant: not over-the-top expensive, but very reasonable!&rdquo;</blockquote>
+        <figcaption><strong>Geert</strong> &middot; client &middot; <em>translated from Dutch</em></figcaption>
+      </figure>
+
       <ul class="trust-strip">
         <li><strong>14 days to change your mind:</strong> full refund as long as you have not logged in yet.</li>
         <li><strong>Secure payment</strong> via Stripe.</li>
@@ -752,6 +757,11 @@ const jsonLd = [
   .card.featured .price-note { color: rgba(255,255,255,0.45); }
   .card-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; flex: 1; }
   .card-cta { margin-top: auto; }
+  .client-quote { max-width: 760px; margin: 40px auto 0; padding: 28px 32px; background: var(--white, #fff); border-left: 3px solid var(--gold, #C8A44A); border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+  .client-quote blockquote { margin: 0; font-family: var(--font-display); font-size: 1.2rem; line-height: 1.6; font-style: italic; color: var(--dark, #1d2b2a); }
+  .client-quote figcaption { margin-top: 14px; font-size: 0.88rem; color: var(--mid, #555); }
+  .client-quote figcaption strong { color: var(--teal, #1f5c5a); font-weight: 500; }
+  @media (max-width: 600px) { .client-quote { padding: 22px 20px; } .client-quote blockquote { font-size: 1.08rem; } }
   .trust-strip { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; margin: 36px auto 0; padding: 18px 20px; max-width: 900px; border: 1px solid rgba(200,164,74,0.35); border-radius: 4px; background: rgba(200,164,74,0.06); }
   .trust-strip li { font-size: 0.88rem; color: var(--mid); font-weight: 300; line-height: 1.5; text-align: center; }
   .trust-strip strong { color: var(--teal); font-weight: 600; }

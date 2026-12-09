@@ -2,6 +2,10 @@
 
 Plain-language log of changes to VAEtestament (site, app and API). Newest first.
 
+## 2026-12-09 (first client review)
+
+- First client review on both homepages, directly under the price cards and above the trust strip. Text approved by the client, first name only ("Geert, klant van VAEtestament"). The English homepage shows a translation marked "translated from Dutch".
+
 ## 2026-12-08 (learnings from the first guided session)
 
 - Phase 4 DIFC guide (NL + EN) has a new "Hier begint u / Start here" block at the top: a pre-session checklist (laptop, two windows side by side, Win+V clipboard history, test screen sharing for Tier 2), the direct route in the portal (eregistry.difccourts.ae/services → Wills → Registration of Wills for non-Muslims → Property Will), a "refresh this page after changes" note, and the three portal pitfalls: Add before Next, pick dates from the calendar (pasting does not work), dropdowns are in English (Dutch, Netherlands, State = province).
